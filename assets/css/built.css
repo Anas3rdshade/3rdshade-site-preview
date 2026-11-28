@@ -1,0 +1,18 @@
+/* small additions for sheet blocks staging has no exact class for */
+.b-prose{max-width:860px}
+.b-prose .b-list{margin:0 0 1.2em 1.2em;list-style:disc}
+.b-prose .b-list li{margin:.35em 0}
+.b-prose .b-h3{font-size:1.25rem;margin:1.6em 0 .5em}
+.b-prose>ul.svc-grid,.b-prose>ul.ind-tiles,.b-prose>ul.market-tiles,.b-prose>ul.work-cards,.b-prose>ul.tgrid,.b-prose>dl.f-numbers,.b-prose>ol.f-rows{max-width:none}
+.f-section .b-prose:has(> ul.svc-grid, > ul.ind-tiles, > ul.market-tiles, > ul.work-cards, > ul.tgrid){max-width:none}
+.f-cta .ctas,.f-hero .ctas{justify-content:center}
+/* prose link colour must not repaint buttons (white text on white pill otherwise) */
+.b-prose .ctas a.btn-primary{color:#050506;text-decoration:none}
+.b-prose .ctas a.car-alt{text-decoration:none}
+/* wide sheet tables scroll inside their box on phones instead of crushing columns */
+.rtable-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:760px){.rtable-wrap .rtable{min-width:640px}}
+
+@media (max-width:420px){.f-title,.f-title.is-long{font-size:clamp(24px,8.4vw,38px);overflow-wrap:break-word;hyphens:manual}}
+/* long CTA labels wrap inside 320px instead of pushing the page sideways */
+@media (max-width:420px){.btn{white-space:normal;max-width:100%;text-align:center}}
