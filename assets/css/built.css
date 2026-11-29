@@ -89,3 +89,12 @@ ul.b-bento>li:last-child:nth-child(3n+2):not(:nth-child(2)){grid-column:span 2}}
 @media (max-width:760px){.rtable-wrap{position:relative;background:linear-gradient(90deg,transparent calc(100% - 28px),rgba(0,0,0,.35)) no-repeat}
 main .rtable-wrap::before{content:"Swipe to see all columns \2192";display:block!important;font-size:13px;color:var(--muted);margin-bottom:6px}
 ul.b-bento>li:last-child{grid-column:auto}}
+
+/* batch 3 P5 (29 Nov): sub-hub industry tiles in [bento]: no 2x2 lead tile; a last tile that spans 2+ columns lies flat (image left, text right) */
+ul.ind-tiles.b-bento>li:first-child{grid-column:auto;grid-row:auto}
+@media (min-width:761px){ul.ind-tiles.b-bento>li:last-child:nth-child(3n+1)>a,ul.ind-tiles.b-bento>li:last-child:nth-child(3n+2)>a{grid-template-columns:minmax(0,1fr) minmax(0,1fr);text-align:left;align-items:center;column-gap:28px}
+ul.ind-tiles.b-bento>li:last-child:nth-child(3n+1)>a{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+ul.ind-tiles.b-bento>li:last-child:nth-child(3n+1)>a>.ind-tile-img,ul.ind-tiles.b-bento>li:last-child:nth-child(3n+2)>a>.ind-tile-img{grid-row:span 2}}
+/* batch 3 P5: stats inside a prose column got 4 x 215px cells, so 64px figures like "14% → 96%" wrapped; 2 x 2 there */
+@media (min-width:761px){.b-prose>dl.f-numbers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ul.ind-tiles.b-bento{padding-left:0}
