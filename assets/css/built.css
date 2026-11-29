@@ -71,3 +71,21 @@ ul.b-chips .chip-link{display:inline-block;font-size:15px;padding:8px 14px}
 ul.tgrid.b-bento>li:first-child{display:flex;flex-direction:column;justify-content:flex-end}
 ul.tgrid.b-bento>li:first-child .tcard-title{font-size:clamp(24px,2.6vw,36px);line-height:1.15}
 ul.tgrid.b-bento>li:first-child .tcard-v{font-size:18px}
+
+/* batch 2 (29 Nov): CSS-only tabs, bento orphans, mobile table cue */
+.b-tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.b-tabs>input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.b-tabs>label{cursor:pointer;padding:9px 18px;border:1px solid var(--line-2);border-radius:var(--pill);color:var(--body);font:500 15px/1.3 var(--display)}
+.b-tabs>label:hover{color:var(--ink);border-color:var(--ink)}
+.b-tabs>input:focus-visible+label{outline:2px solid var(--teal);outline-offset:2px}
+.b-tabs>input:nth-of-type(1):checked+label,.b-tabs>input:nth-of-type(2):checked+label,.b-tabs>input:nth-of-type(3):checked+label,.b-tabs>input:nth-of-type(4):checked+label,.b-tabs>input:nth-of-type(5):checked+label,.b-tabs>input:nth-of-type(6):checked+label,.b-tabs>input:nth-of-type(7):checked+label,.b-tabs>input:nth-of-type(8):checked+label{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.b-panels{flex:1 0 100%;margin-top:18px}
+.b-panel{display:none;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.b-tabs>input:nth-of-type(1):checked~.b-panels>.b-panel:nth-child(1),.b-tabs>input:nth-of-type(2):checked~.b-panels>.b-panel:nth-child(2),.b-tabs>input:nth-of-type(3):checked~.b-panels>.b-panel:nth-child(3),.b-tabs>input:nth-of-type(4):checked~.b-panels>.b-panel:nth-child(4),.b-tabs>input:nth-of-type(5):checked~.b-panels>.b-panel:nth-child(5),.b-tabs>input:nth-of-type(6):checked~.b-panels>.b-panel:nth-child(6),.b-tabs>input:nth-of-type(7):checked~.b-panels>.b-panel:nth-child(7),.b-tabs>input:nth-of-type(8):checked~.b-panels>.b-panel:nth-child(8){display:block}
+.b-panel>h3.b-h3:first-child{margin-top:0}
+@media (min-width:761px){ul.b-bento>li:last-child:nth-child(3n+1):not(:first-child){grid-column:1/-1}
+ul.b-bento>li:last-child:nth-child(3n+2):not(:nth-child(2)){grid-column:span 2}}
+.svc-grid img[src$="placeholder.svg"]{display:none}
+@media (max-width:760px){.rtable-wrap{position:relative;background:linear-gradient(90deg,transparent calc(100% - 28px),rgba(0,0,0,.35)) no-repeat}
+main .rtable-wrap::before{content:"Swipe to see all columns \2192";display:block!important;font-size:13px;color:var(--muted);margin-bottom:6px}
+ul.b-bento>li:last-child{grid-column:auto}}
