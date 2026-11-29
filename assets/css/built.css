@@ -141,3 +141,8 @@ ul.tgrid.b-bento:not(:has(img))>li:last-child:nth-child(3n+2):not(:nth-child(2))
 ul.tgrid.b-bento:not(:has(img))>li:last-child:nth-child(3n):not(:first-child){grid-column:1/-1}
 ul.tgrid.b-bento:not(:has(img))>li:last-child:nth-child(3n+1):not(:first-child){grid-column:span 2}
 .f-numbers:has(>div:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* final pass 29 Nov: opaque sticky header (text showed through the translucent one) */
+.site-header{background:#050506}
+/* final pass: 44 px tap targets on mobile; inline links in running text are exempt under WCAG 2.5.8 */
+@media (max-width:760px){.breadcrumb a,.f-crumbs a,.site-footer a,.car-alt,a.logo{display:inline-flex;align-items:center;min-height:44px}}
