@@ -125,3 +125,12 @@ ul.ind-tiles.b-bento{padding-left:0}
 .guide .g-toc{display:none}}
 /* b5 P5: odd last text item spans the row on guides (no 2+1 orphan at desktop) */
 @media (min-width:761px){.guide .b-stack>.b-item:last-child:nth-child(odd){grid-column:1/-1}}
+/* b6: contact split, form left, routes + map slot right (Redesign_Plan 4.7) */
+.c-split .wrap{display:grid;gap:40px}
+.c-split .c-form .enquiry-form{max-width:none}
+.c-split .c-side{display:grid;gap:20px;align-content:start}
+.c-split .routes{grid-template-columns:1fr;gap:14px}
+.c-split .route{padding:24px}
+.c-split .route h3{font-size:24px}
+.c-split .c-map{margin:0}
+@media (min-width:1024px){.c-split .wrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px}}
