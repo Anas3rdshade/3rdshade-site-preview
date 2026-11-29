@@ -98,3 +98,30 @@ ul.ind-tiles.b-bento>li:last-child:nth-child(3n+1)>a>.ind-tile-img,ul.ind-tiles.
 /* batch 3 P5: stats inside a prose column got 4 x 215px cells, so 64px figures like "14% → 96%" wrapped; 2 x 2 there */
 @media (min-width:761px){.b-prose>dl.f-numbers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 ul.ind-tiles.b-bento{padding-left:0}
+
+/* batch 5 P2 (29 Nov): long-read guide shell, scoped to .guide (resources guides only) */
+.guide .f-hero.is-text .wrap{text-align:left}
+.guide .f-hero.is-text .f-title,.guide .f-hero.is-text .f-sub{max-width:900px;margin-left:0;margin-right:0}
+.guide .g-read{color:var(--muted);font-size:14px;margin:14px 0 0}
+.guide .g-takeaway{background:var(--soft);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:18px;padding:24px 28px}
+.guide .g-takeaway ul{margin:0}
+.guide .g-toc{margin-top:24px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:14px;padding:14px 18px}
+.guide .g-toc summary{cursor:pointer;font-weight:600}
+.guide .g-toc ol,.guide .g-rail ol{margin:12px 0 0;padding-left:20px}
+.guide .g-toc li,.guide .g-rail li{margin:6px 0}
+.guide .g-rail{display:none}
+.guide .g-main{min-width:0}
+.guide .g-figure{margin:0 0 24px}
+.guide .g-figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:var(--soft)}
+.guide .g-figure figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+.guide [id]{scroll-margin-top:96px}
+@media (min-width:1100px){
+.guide .g-body{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;max-width:var(--wrap);margin:0 auto;padding-inline:16px}
+.guide .g-rail{display:block;padding-top:clamp(64px,8vw,112px)}
+.guide .g-rail nav{position:sticky;top:96px;font-size:14px}
+.guide .g-rail-h{font-weight:600;margin:0;color:var(--ink)}
+.guide .g-rail a{color:var(--muted);text-decoration:none}
+.guide .g-rail a:hover{color:var(--ink)}
+.guide .g-toc{display:none}}
+/* b5 P5: odd last text item spans the row on guides (no 2+1 orphan at desktop) */
+@media (min-width:761px){.guide .b-stack>.b-item:last-child:nth-child(odd){grid-column:1/-1}}
