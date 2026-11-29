@@ -134,3 +134,10 @@ ul.ind-tiles.b-bento{padding-left:0}
 .c-split .route h3{font-size:24px}
 .c-split .c-map{margin:0}
 @media (min-width:1024px){.c-split .wrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px}}
+
+/* batch 6 review: a text-only bento lead tile spanning 2 rows rendered as an empty dark block, so it spans 2 columns only; the last tile then fills the final row (cells = n+1) */
+@media (min-width:761px){ul.tgrid.b-bento:not(:has(img))>li:first-child{grid-row:auto}
+ul.tgrid.b-bento:not(:has(img))>li:last-child:nth-child(3n+2):not(:nth-child(2)){grid-column:auto}
+ul.tgrid.b-bento:not(:has(img))>li:last-child:nth-child(3n):not(:first-child){grid-column:1/-1}
+ul.tgrid.b-bento:not(:has(img))>li:last-child:nth-child(3n+1):not(:first-child){grid-column:span 2}
+.f-numbers:has(>div:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
